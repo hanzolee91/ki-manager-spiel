@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" class="carrot-mascot">
+  <!-- Carrot body -->
+  <path d="M50 25 L35 100 Q35 110 50 110 Q65 110 65 100 L50 25 Z" 
+        fill="#FF6B35" stroke="#E55527" stroke-width="2"/>
+  
+  <!-- Carrot texture lines -->
+  <path d="M40 35 Q50 38 60 35" stroke="#E55527" stroke-width="1.5" fill="none"/>
+  <path d="M38 50 Q50 53 62 50" stroke="#E55527" stroke-width="1.5" fill="none"/>
+  <path d="M37 65 Q50 68 63 65" stroke="#E55527" stroke-width="1.5" fill="none"/>
+  <path d="M38 80 Q50 83 62 80" stroke="#E55527" stroke-width="1.5" fill="none"/>
+  <path d="M40 95 Q50 98 60 95" stroke="#E55527" stroke-width="1.5" fill="none"/>
+  
+  <!-- Carrot top leaves -->
+  <path d="M45 25 Q42 15 38 10 Q35 8 32 12 Q35 20 45 25" 
+        fill="#4CAF50" stroke="#388E3C" stroke-width="1"/>
+  <path d="M50 25 Q48 12 45 5 Q43 2 40 6 Q43 15 50 25" 
+        fill="#66BB6A" stroke="#4CAF50" stroke-width="1"/>
+  <path d="M55 25 Q58 15 62 10 Q65 8 68 12 Q65 20 55 25" 
+        fill="#4CAF50" stroke="#388E3C" stroke-width="1"/>
+  <path d="M50 25 Q52 12 55 5 Q57 2 60 6 Q57 15 50 25" 
+        fill="#66BB6A" stroke="#4CAF50" stroke-width="1"/>
+  
+  <!-- Eyes -->
+  <circle cx="42" cy="45" r="6" fill="#fff"/>
+  <circle cx="58" cy="45" r="6" fill="#fff"/>
+  <circle cx="42" cy="45" r="4" fill="#333"/>
+  <circle cx="58" cy="45" r="4" fill="#333"/>
+  <circle cx="43" cy="43" r="1.5" fill="#fff"/>
+  <circle cx="59" cy="43" r="1.5" fill="#fff"/>
+  
+  <!-- Smile -->
+  <path d="M40 65 Q50 75 60 65" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Cheek blush -->
+  <ellipse cx="32" cy="55" rx="4" ry="3" fill="#FF8A65" opacity="0.6"/>
+  <ellipse cx="68" cy="55" rx="4" ry="3" fill="#FF8A65" opacity="0.6"/>
+</svg>

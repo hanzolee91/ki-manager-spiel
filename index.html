@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Quizspiel - Karotte & Pony Golf Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header mit Titel und Score -->
+        <header class="game-header">
+            <h1 class="game-title">🥕 Karotten-Quiz Golf 🐴</h1>
+            <div class="score-area">
+                <div class="score">Punkte: <span id="score">0</span></div>
+                <div class="streak-counter">Streak: <span id="streak-count">0</span></div>
+                <div class="xp-display">XP: <span id="xp-points">0</span></div>
+                <div class="question-counter">Frage <span id="current-question">1</span> von <span id="total-questions">125</span></div>
+            </div>
+        </header>
+
+        <!-- Golf-Fortschrittsbalken -->
+        <div class="golf-course">
+            <div class="course-background">
+                <div class="golf-track">
+                    <div class="golf-position" data-position="0">
+                        <div class="golf-ball" id="golf-ball">⚪</div>
+                    </div>
+                    <div class="golf-position" data-position="1"></div>
+                    <div class="golf-position" data-position="2"></div>
+                    <div class="golf-position" data-position="3"></div>
+                    <div class="golf-position" data-position="4"></div>
+                    <div class="golf-position" data-position="5"></div>
+                    <div class="golf-position" data-position="6"></div>
+                    <div class="golf-position" data-position="7"></div>
+                    <div class="golf-position" data-position="8"></div>
+                    <div class="golf-position" data-position="9"></div>
+                    <div class="golf-position" data-position="10"></div>
+                    <div class="golf-position" data-position="11"></div>
+                    <div class="golf-position" data-position="12"></div>
+                    <div class="golf-position" data-position="13"></div>
+                    <div class="golf-position" data-position="14"></div>
+                    <div class="golf-position" data-position="15"></div>
+                    <div class="golf-position" data-position="16"></div>
+                    <div class="golf-position" data-position="17"></div>
+                    <div class="golf-position" data-position="18"></div>
+                    <div class="golf-position" data-position="19"></div>
+                    <div class="golf-hole" data-position="20">🕳️</div>
+                </div>
+                <div class="pony" id="pony">
+                    <img src="assets/pony-mascot.svg" alt="Pony-Maskottchen" class="pony-character">
+                </div>
+            </div>
+        </div>
+
+        <!-- Dekorative Elemente -->
+        <div class="decorations">
+            <img src="assets/decorations.svg" alt="Dekorationen" class="decoration-elements">
+        </div>
+
+        <!-- Hauptspielbereich -->
+        <main class="game-main">
+            <!-- Karotten-Kommentar Bereich -->
+            <div class="carrot-comment" id="carrot-comment">
+                <div class="carrot-avatar">
+                    <img src="assets/carrot-mascot.svg" alt="Karotten-Maskottchen" class="carrot-character">
+                </div>
+                <div class="comment-bubble">
+                    <p id="carrot-text">Hallo! Ich bin deine weise Karotte und helfe dir durch dieses Quiz. Lass uns anfangen! 🌟</p>
+                </div>
+            </div>
+
+            <!-- Quiz Karte -->
+            <div class="quiz-card" id="quiz-card">
+                <div class="question-section">
+                    <h2 class="question-text" id="question-text">Willkommen zum Karotten-Quiz! Bereit für die erste Frage?</h2>
+                </div>
+                
+                <div class="answers-section" id="answers-section">
+                    <!-- Antworten werden dynamisch eingefügt -->
+                </div>
+
+                <div class="quiz-actions">
+                    <button class="btn btn-primary" id="confirm-btn" disabled>Antwort bestätigen</button>
+                    <button class="btn btn-secondary" id="next-btn" style="display: none;">Weiter</button>
+                </div>
+
+                <!-- Feedback-Bereich -->
+                <div class="feedback-section" id="feedback-section" style="display: none;">
+                    <div class="feedback-content">
+                        <div class="feedback-icon" id="feedback-icon">✅</div>
+                        <div class="feedback-text" id="feedback-text">Richtig! Gut gemacht!</div>
+                        <div class="explanation" id="explanation">Hier steht die Erklärung zur Antwort.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Power-Ups und Shop -->
+            <div class="game-sidebar">
+                <div class="power-ups">
+                    <h3>Power-Ups</h3>
+                    <button class="power-up-btn" id="fifty-fifty-btn" title="50:50 - Eliminiert 2 falsche Antworten">
+                        🎯 50:50 <span class="power-up-count" id="fifty-fifty-count">3</span>
+                    </button>
+                    <button class="power-up-btn" id="skip-question-btn" title="Frage überspringen">
+                        ⏭️ Skip <span class="power-up-count" id="skip-count">1</span>
+                    </button>
+                    <button class="power-up-btn" id="hint-btn" title="Hint - Zeigt einen hilfreichen Hinweis">
+                        🔍 Hint <span class="power-up-count" id="hint-count">2</span>
+                    </button>
+                    <button class="power-up-btn" id="lightning-btn" title="Lightning - Doppelte Punkte für 3 Fragen">
+                        ⚡ Lightning <span class="power-up-count" id="lightning-count">1</span>
+                    </button>
+                    <button class="power-up-btn" id="smart-guess-btn" title="Smart Guess - Hebt wahrscheinlichste Antwort hervor">
+                        🧠 Smart <span class="power-up-count" id="smart-guess-count">2</span>
+                    </button>
+                    <button class="power-up-btn" id="second-chance-btn" title="Second Chance - Falsche Antwort nochmal versuchen">
+                        🔄 Retry <span class="power-up-count" id="second-chance-count">1</span>
+                    </button>
+                    <button class="power-up-btn" id="lucky-star-btn" title="Lucky Star - Zufällige Bonuspunkte">
+                        🌟 Lucky <span class="power-up-count" id="lucky-star-count">3</span>
+                    </button>
+                </div>
+
+                <div class="shop-section">
+                    <button class="btn btn-shop" id="shop-btn">🛒 Shop</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Shop Modal -->
+        <div class="modal-overlay" id="shop-modal" style="display: none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>🛒 Karotten-Shop</h3>
+                    <button class="close-btn" id="close-shop">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="shop-item">
+                        <div class="item-info">
+                            <strong>50:50 Power-Up</strong>
+                            <p>Eliminiert 2 falsche Antworten</p>
+                        </div>
+                        <div class="item-price">
+                            <span>100 Punkte</span>
+                            <button class="buy-btn" data-item="fifty-fifty">Kaufen</button>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-info">
+                            <strong>Skip Question</strong>
+                            <p>Überspringt eine Frage</p>
+                        </div>
+                        <div class="item-price">
+                            <span>200 Punkte</span>
+                            <button class="buy-btn" data-item="skip">Kaufen</button>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-info">
+                            <strong>Hint Power-Up</strong>
+                            <p>Zeigt einen hilfreichen Hinweis</p>
+                        </div>
+                        <div class="item-price">
+                            <span>150 Punkte</span>
+                            <button class="buy-btn" data-item="hint">Kaufen</button>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-info">
+                            <strong>Lightning Power-Up</strong>
+                            <p>Doppelte Punkte für 3 Fragen</p>
+                        </div>
+                        <div class="item-price">
+                            <span>300 Punkte</span>
+                            <button class="buy-btn" data-item="lightning">Kaufen</button>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-info">
+                            <strong>Smart Guess</strong>
+                            <p>Hebt wahrscheinlichste Antwort hervor</p>
+                        </div>
+                        <div class="item-price">
+                            <span>250 Punkte</span>
+                            <button class="buy-btn" data-item="smart-guess">Kaufen</button>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-info">
+                            <strong>Second Chance</strong>
+                            <p>Zweite Chance bei falscher Antwort</p>
+                        </div>
+                        <div class="item-price">
+                            <span>400 Punkte</span>
+                            <button class="buy-btn" data-item="second-chance">Kaufen</button>
+                        </div>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-info">
+                            <strong>Lucky Star</strong>
+                            <p>Zufällige Bonuspunkte (25-74)</p>
+                        </div>
+                        <div class="item-price">
+                            <span>180 Punkte</span>
+                            <button class="buy-btn" data-item="lucky-star">Kaufen</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="start-screen" id="start-screen">
+            <div class="start-content">
+                <h1>🥕 Karotten-Quiz Golf 🐴</h1>
+                <p>Begleite die weise Karotte und das fröhliche Pony auf einer magischen Golfbahn!</p>
+                <p>Beantworte Fragen, sammle Punkte und erreiche das Loch am Ende der Bahn.</p>
+                <button class="btn btn-large btn-primary" id="start-game-btn">Spiel starten!</button>
+                <div class="loading-indicator" id="loading-indicator" style="display: none;">
+                    <div class="carrot-spinner">🥕</div>
+                    <p>Lade Fragen... Bitte warten!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div class="end-screen" id="end-screen" style="display: none;">
+            <div class="end-content">
+                <h1>🎉 Gratulation! 🎉</h1>
+                <p>Du hast das Quiz erfolgreich abgeschlossen!</p>
+                <div class="final-score">
+                    <p>Deine Punktzahl: <span id="final-score">0</span></p>
+                    <div id="performance-message">Fantastisch gespielt!</div>
+                </div>
+                <button class="btn btn-large btn-primary" id="restart-game-btn">Nochmal spielen</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

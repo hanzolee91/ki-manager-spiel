@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Power-Up System Test</title>
+</head>
+<body>
+    <h1>Power-Up System Test</h1>
+    
+    <div id="test-results">
+        <h2>Test Results:</h2>
+        <div id="results"></div>
+    </div>
+    
+    <script>
+        // Simple test to verify power-up system
+        function testPowerUpSystem() {
+            const results = document.getElementById('results');
+            let testsPassed = 0;
+            let totalTests = 0;
+            
+            function addResult(test, passed) {
+                totalTests++;
+                if (passed) testsPassed++;
+                results.innerHTML += `<p style="color: ${passed ? 'green' : 'red'}">${test}: ${passed ? 'PASSED' : 'FAILED'}</p>`;
+            }
+            
+            // Test 1: Check if main.js exists and can be loaded
+            const script = document.createElement('script');
+            script.src = 'main.js';
+            script.onload = function() {
+                addResult('main.js loading', true);
+                
+                // Test 2: Check if QuizGame class exists
+                if (typeof QuizGame !== 'undefined') {
+                    addResult('QuizGame class exists', true);
+                    
+                    // Test 3: Create game instance
+                    try {
+                        const game = new QuizGame();
+                        addResult('QuizGame instantiation', true);
+                        
+                        // Test 4: Check power-ups object
+                        if (game.powerUps && typeof game.powerUps === 'object') {
+                            addResult('PowerUps object exists', true);
+                            
+                            // Test 5: Check all power-ups exist
+                            const expectedPowerUps = ['fiftyFifty', 'skip', 'hint', 'lightning', 'smartGuess', 'secondChance', 'luckyStar'];
+                            let allExist = true;
+                            expectedPowerUps.forEach(powerUp => {
+                                if (!(powerUp in game.powerUps)) {
+                                    allExist = false;
+                                }
+                            });
+                            addResult('All 7 power-ups exist', allExist);
+                            
+                            // Test 6: Check streak and XP systems
+                            addResult('Streak system exists', typeof game.streak === 'number');
+                            addResult('XP system exists', typeof game.xp === 'number');
+                            
+                            // Test 7: Check active effects
+                            addResult('Active effects object exists', game.activeEffects && typeof game.activeEffects === 'object');
+                            
+                        } else {
+                            addResult('PowerUps object exists', false);
+                        }
+                        
+                    } catch (error) {
+                        addResult('QuizGame instantiation', false);
+                        console.error('QuizGame instantiation failed:', error);
+                    }
+                    
+                } else {
+                    addResult('QuizGame class exists', false);
+                }
+                
+                // Final summary
+                setTimeout(() => {
+                    results.innerHTML += `<hr><h3>Summary: ${testsPassed}/${totalTests} tests passed</h3>`;
+                    if (testsPassed === totalTests) {
+                        results.innerHTML += '<p style="color: green; font-weight: bold;">🎉 All tests passed! Power-up system is working correctly!</p>';
+                    } else {
+                        results.innerHTML += '<p style="color: red; font-weight: bold;">❌ Some tests failed. Check the implementation.</p>';
+                    }
+                }, 100);
+                
+            };
+            script.onerror = function() {
+                addResult('main.js loading', false);
+            };
+            document.head.appendChild(script);
+        }
+        
+        // Run tests when page loads
+        window.onload = testPowerUpSystem;
+    </script>
+</body>
+</html>

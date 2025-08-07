@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" class="decorations">
+  <!-- Mushroom 1 -->
+  <g class="mushroom" transform="translate(20, 40)">
+    <!-- Mushroom stem -->
+    <rect x="12" y="25" width="8" height="20" fill="#F5E6D3" stroke="#E6D5C2" stroke-width="1" rx="4"/>
+    <!-- Mushroom cap -->
+    <ellipse cx="16" cy="25" rx="15" ry="10" fill="#FF5722" stroke="#E64A19" stroke-width="1"/>
+    <!-- Spots on cap -->
+    <circle cx="10" cy="22" r="2" fill="#fff" opacity="0.8"/>
+    <circle cx="20" cy="20" r="1.5" fill="#fff" opacity="0.8"/>
+    <circle cx="15" cy="28" r="1" fill="#fff" opacity="0.8"/>
+  </g>
+  
+  <!-- Mushroom 2 (smaller) -->
+  <g class="mushroom-small" transform="translate(160, 50)">
+    <rect x="5" y="15" width="4" height="12" fill="#F5E6D3" stroke="#E6D5C2" stroke-width="0.5" rx="2"/>
+    <ellipse cx="7" cy="15" rx="8" ry="6" fill="#8BC34A" stroke="#689F38" stroke-width="0.5"/>
+    <circle cx="4" cy="13" r="1" fill="#fff" opacity="0.7"/>
+    <circle cx="9" cy="12" r="0.8" fill="#fff" opacity="0.7"/>
+  </g>
+  
+  <!-- Grass clumps -->
+  <g class="grass-1" transform="translate(10, 70)">
+    <path d="M0 20 Q2 10 4 0 Q6 10 8 20" fill="#4CAF50" stroke="#388E3C" stroke-width="0.5"/>
+    <path d="M3 20 Q5 8 7 0 Q9 8 11 20" fill="#66BB6A" stroke="#4CAF50" stroke-width="0.5"/>
+    <path d="M6 20 Q8 12 10 2 Q12 12 14 20" fill="#4CAF50" stroke="#388E3C" stroke-width="0.5"/>
+  </g>
+  
+  <g class="grass-2" transform="translate(50, 75)">
+    <path d="M0 15 Q1 8 2 0 Q3 8 4 15" fill="#66BB6A" stroke="#4CAF50" stroke-width="0.3"/>
+    <path d="M2 15 Q3 6 4 0 Q5 6 6 15" fill="#4CAF50" stroke="#388E3C" stroke-width="0.3"/>
+    <path d="M4 15 Q5 9 6 2 Q7 9 8 15" fill="#66BB6A" stroke="#4CAF50" stroke-width="0.3"/>
+  </g>
+  
+  <g class="grass-3" transform="translate(140, 78)">
+    <path d="M0 12 Q1 6 2 0 Q3 6 4 12" fill="#4CAF50" stroke="#388E3C" stroke-width="0.3"/>
+    <path d="M2 12 Q3 4 4 0 Q5 4 6 12" fill="#66BB6A" stroke="#4CAF50" stroke-width="0.3"/>
+  </g>
+  
+  <!-- Small flowers -->
+  <g class="flower-1" transform="translate(80, 65)">
+    <circle cx="0" cy="0" r="1" fill="#FFD54F"/>
+    <circle cx="-2" cy="-1" r="1.5" fill="#FFE082" opacity="0.8"/>
+    <circle cx="2" cy="-1" r="1.5" fill="#FFE082" opacity="0.8"/>
+    <circle cx="-1" cy="2" r="1.5" fill="#FFE082" opacity="0.8"/>
+    <circle cx="1" cy="2" r="1.5" fill="#FFE082" opacity="0.8"/>
+    <circle cx="0" cy="0" r="0.5" fill="#FF8F00"/>
+  </g>
+  
+  <g class="flower-2" transform="translate(120, 70)">
+    <circle cx="0" cy="0" r="0.8" fill="#E91E63"/>
+    <circle cx="-1.5" cy="-0.8" r="1.2" fill="#F8BBD9" opacity="0.8"/>
+    <circle cx="1.5" cy="-0.8" r="1.2" fill="#F8BBD9" opacity="0.8"/>
+    <circle cx="-0.8" cy="1.5" r="1.2" fill="#F8BBD9" opacity="0.8"/>
+    <circle cx="0.8" cy="1.5" r="1.2" fill="#F8BBD9" opacity="0.8"/>
+    <circle cx="0" cy="0" r="0.3" fill="#AD1457"/>
+  </g>
+  
+  <!-- Small stones -->
+  <ellipse cx="40" cy="85" rx="3" ry="2" fill="#9E9E9E" stroke="#757575" stroke-width="0.5"/>
+  <ellipse cx="100" cy="88" rx="2" ry="1.5" fill="#BDBDBD" stroke="#9E9E9E" stroke-width="0.3"/>
+  <ellipse cx="150" cy="87" rx="2.5" ry="1.8" fill="#9E9E9E" stroke="#757575" stroke-width="0.4"/>
+</svg>

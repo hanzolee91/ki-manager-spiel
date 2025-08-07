@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="wooden-frame">
+  <defs>
+    <!-- Wood texture gradient -->
+    <linearGradient id="woodGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#D7A86E;stop-opacity:1" />
+      <stop offset="20%" style="stop-color:#C4956B;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#D7A86E;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#B8885A;stop-opacity:1" />
+      <stop offset="80%" style="stop-color:#D7A86E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C4956B;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Wood grain pattern -->
+    <pattern id="woodGrain" x="0" y="0" width="40" height="8" patternUnits="userSpaceOnUse">
+      <rect width="40" height="8" fill="url(#woodGradient)"/>
+      <path d="M0 2 Q10 1 20 2 T40 2" stroke="#B8885A" stroke-width="0.5" fill="none" opacity="0.6"/>
+      <path d="M0 5 Q15 4 30 5 T40 5" stroke="#B8885A" stroke-width="0.3" fill="none" opacity="0.4"/>
+    </pattern>
+  </defs>
+  
+  <!-- Main frame -->
+  <rect x="10" y="10" width="380" height="280" rx="15" ry="15" 
+        fill="url(#woodGrain)" stroke="#A0785A" stroke-width="3"/>
+  
+  <!-- Inner border -->
+  <rect x="25" y="25" width="350" height="250" rx="10" ry="10" 
+        fill="none" stroke="#8D6E63" stroke-width="2" opacity="0.7"/>
+  
+  <!-- Corner decorations -->
+  <g class="corner-decoration">
+    <!-- Top-left corner -->
+    <circle cx="35" cy="35" r="8" fill="#8D6E63" opacity="0.8"/>
+    <circle cx="35" cy="35" r="5" fill="#6D4C41"/>
+    
+    <!-- Top-right corner -->
+    <circle cx="365" cy="35" r="8" fill="#8D6E63" opacity="0.8"/>
+    <circle cx="365" cy="35" r="5" fill="#6D4C41"/>
+    
+    <!-- Bottom-left corner -->
+    <circle cx="35" cy="265" r="8" fill="#8D6E63" opacity="0.8"/>
+    <circle cx="35" cy="265" r="5" fill="#6D4C41"/>
+    
+    <!-- Bottom-right corner -->
+    <circle cx="365" cy="265" r="8" fill="#8D6E63" opacity="0.8"/>
+    <circle cx="365" cy="265" r="5" fill="#6D4C41"/>
+  </g>
+  
+  <!-- Wood screws/bolts -->
+  <circle cx="50" cy="50" r="3" fill="#666" opacity="0.8"/>
+  <circle cx="350" cy="50" r="3" fill="#666" opacity="0.8"/>
+  <circle cx="50" cy="250" r="3" fill="#666" opacity="0.8"/>
+  <circle cx="350" cy="250" r="3" fill="#666" opacity="0.8"/>
+  
+  <!-- Screw slots -->
+  <rect x="49" y="47" width="2" height="6" fill="#444" opacity="0.9"/>
+  <rect x="349" y="47" width="2" height="6" fill="#444" opacity="0.9"/>
+  <rect x="49" y="247" width="2" height="6" fill="#444" opacity="0.9"/>
+  <rect x="349" y="247" width="2" height="6" fill="#444" opacity="0.9"/>
+</svg>
